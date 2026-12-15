@@ -167,6 +167,10 @@ details ol{padding-left:20px;margin-top:8px;display:grid;gap:4px}
   const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const API = "https://api.github.com";
   const DATA_PATH = "data/store.json";
+  const DEFAULT_REPO = { owner: "sudahepicdong-hue", repo: "katalog-tokokita", branch: "main" };
+  const REPO_RAW = `https://raw.githubusercontent.com/${DEFAULT_REPO.owner}/${DEFAULT_REPO.repo}/${DEFAULT_REPO.branch}/`;
+  const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const asset = path => /^(https?:|data:)/i.test(path) ? path : (LOCAL ? "" : REPO_RAW) + path;
   const okUrl = v => !v || /^https?:\/\/[^\s]+\.[^\s]+/i.test(v.trim());
 
   let data = { store: {}, products: [] };
@@ -179,12 +183,8 @@ details ol{padding-left:20px;margin-top:8px;display:grid;gap:4px}
   function loadConf() {
     let c = {};
     try { c = JSON.parse(localStorage.getItem("tk-admin") || "{}"); } catch (e) {}
-    if (!c.owner && location.hostname.endsWith(".github.io")) {
-      c.owner = location.hostname.split(".")[0];
-      c.repo = location.pathname.split("/").filter(Boolean)[0] || c.owner + ".github.io";
-    }
-    $("owner").value = c.owner || ""; $("repo").value = c.repo || "landing-katalog";
-    $("branch").value = c.branch || "main"; $("token").value = c.token || "";
+    $("owner").value = c.owner || DEFAULT_REPO.owner; $("repo").value = c.repo || DEFAULT_REPO.repo;
+    $("branch").value = c.branch || DEFAULT_REPO.branch; $("token").value = c.token || "";
   }
   function saveConf() { try { localStorage.setItem("tk-admin", JSON.stringify(conf())); } catch (e) {} }
 
@@ -288,7 +288,7 @@ details ol{padding-left:20px;margin-top:8px;display:grid;gap:4px}
   $("sWa").addEventListener("blur", e => (e.target.value = data.store.wa || ""));
 
   // ---------- produk ----------
-  const imgSrc = p => pending[p.id] ? pending[p.id].dataUrl : (previews[p.img] || p.img);
+  const imgSrc = p => pending[p.id] ? pending[p.id].dataUrl : (previews[p.img] || asset(p.img));
   const field = (p, f, label, attrs = "") =>
     `<label>${label}<input data-id="${p.id}" data-f="${f}" value="${esc(p[f] ?? "")}" ${attrs}>${f === "link" ? `<span class="hint"></span>` : ""}</label>`;
 
@@ -405,7 +405,7 @@ details ol{padding-left:20px;margin-top:8px;display:grid;gap:4px}
   loadConf();
   if (conf().token) connect();
   else {
-    fetch(DATA_PATH + "?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+    fetch(LOCAL ? DATA_PATH + "?v=" + Date.now() : asset(DATA_PATH), { cache: "no-store" }).then(r => r.json()).then(d => {
       data = normalize(d); render();
       status("Mode lihat saja. Isi Koneksi GitHub lalu klik Hubungkan agar bisa menyimpan.");
     }).catch(() => { render(); status("Isi Koneksi GitHub lalu klik Hubungkan untuk memuat data toko."); });

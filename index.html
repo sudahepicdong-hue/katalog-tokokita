@@ -248,6 +248,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const rupiah = n => "Rp" + Number(n || 0).toLocaleString("id-ID");
   const $ = id => document.getElementById(id);
 
+  // Produk & foto dibaca langsung dari repo GitHub, jadi perubahan dari panel admin
+  // tampil tanpa upload ulang situs (tertunda ±5 menit karena cache GitHub).
+  // Saat dibuka di komputer sendiri (localhost), file lokal yang dipakai.
+  const REPO_RAW = "https://raw.githubusercontent.com/sudahepicdong-hue/katalog-tokokita/main/";
+  const LOCAL = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  const BASE = LOCAL ? "" : REPO_RAW;
+  const asset = path => /^(https?:|data:)/i.test(path) ? path : BASE + path;
+
   let store = {}, products = [], cats = [];
   let activeCat = "Semua", query = "";
   let cart = {};
@@ -255,7 +263,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
   const byId = id => products.find(p => p.id == id);
   const soldOut = p => p.stock === 0;
-  const pic = p => p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">` : icon(p.cat);
+  const pic = p => p.img ? `<img src="${esc(asset(p.img))}" alt="${esc(p.name)}" loading="lazy">` : icon(p.cat);
   const safeUrl = v => /^https?:\/\//i.test(String(v || "").trim()) ? String(v).trim() : "";
   const waLink = text => `https://wa.me/${encodeURIComponent(store.wa || "")}?text=${encodeURIComponent(text)}`;
 
@@ -389,8 +397,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   }
 
   grid.innerHTML = `<p class="empty">Memuat katalog…</p>`;
-  fetch("data/store.json?v=" + Date.now(), { cache: "no-store" })
-    .then(r => r.ok ? r.json() : Promise.reject())
+  const getJson = url => fetch(url, { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject());
+  getJson(BASE + "data/store.json")
+    .catch(() => getJson("data/store.json?v=" + Date.now()))
     .then(start)
     .catch(() => start(FALLBACK));
 }
