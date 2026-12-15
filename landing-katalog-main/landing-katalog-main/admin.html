@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Panel Admin — TokoKita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0c0b;--soft:#121614;--soft2:#181d1a;--ink:#f2f5f3;--muted:#93a29a;--line:#232c27;--accent:#3ddc84;--on-accent:#06110b;--danger:#ff6b6b;--warn:#f5b94a}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+
+header{position:sticky;top:0;z-index:10;background:rgba(10,12,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal;font-size:14px}
+.logo small{color:var(--muted);font-weight:500;font-size:14px}
+.right{display:flex;align-items:center;gap:8px}
+.dirty{font-size:13px;color:var(--warn);display:none}
+.dirty.on{display:inline}
+
+main{padding:24px 0 80px;display:grid;gap:16px}
+.intro{color:var(--muted);font-size:14px;line-height:1.6}
+.intro b{color:var(--ink)}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel h2{font-size:17px;font-weight:700;margin-bottom:12px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.ph h2{margin:0}
+.ph p{color:var(--muted);font-size:13px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.full{grid-column:1/-1}
+label,.lbl{display:grid;gap:5px;font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+label em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+input,textarea{width:100%;height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:400}
+textarea{height:auto;min-height:64px;padding:10px 12px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--accent);outline:none}
+input.bad{border-color:var(--danger)}
+.hint{font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400}
+.hint.bad{color:var(--danger)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:500;height:44px}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#34403a}
+.btn.ghost:hover:not(:disabled){border-color:var(--accent)}
+.btn.danger{background:transparent;color:var(--danger);border-color:#5a2a2a;border-radius:10px}
+.btn.sm{height:38px;padding:0 14px;font-size:13px}
+.sq{width:44px;padding:0;border-radius:10px;font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+.status{font-size:14px;padding:10px 14px;border-radius:10px;display:none}
+.status.on{display:block}
+.status.ok{background:rgba(61,220,132,.1);color:var(--accent)}
+.status.err{background:rgba(255,107,107,.1);color:var(--danger)}
+.status.info{background:var(--soft2);color:var(--muted)}
+
+.prod{display:grid;grid-template-columns:130px minmax(0,1fr);gap:16px;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px}
+.prod.hid{opacity:.6}
+.pic{display:grid;gap:8px;align-content:start}
+.ph-img{width:130px;height:160px;border-radius:12px;background:var(--soft2);overflow:hidden;display:grid;place-items:center;color:var(--muted);font-size:13px}
+.ph-img img{width:100%;height:100%;object-fit:cover}
+.pic input[type=file]{height:auto;padding:0;border:0;background:none;font-size:12px;color:var(--muted)}
+.pic input[type=file]::file-selector-button{font:inherit;font-size:12px;margin-right:6px;padding:4px 10px;border-radius:6px;border:1px solid #34403a;background:var(--soft2);color:var(--ink);cursor:pointer}
+.pic .linkish{background:none;border:0;color:var(--danger);font-size:12px;cursor:pointer;justify-self:start;padding:0}
+.pf{display:grid;gap:10px}
+.g4{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr);gap:10px}
+.g3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr);gap:10px}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctrl .sp{flex:1}
+.num{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:28px 0}
+
+details{margin-top:12px;color:var(--muted);font-size:14px}
+details summary{cursor:pointer;color:var(--ink);font-weight:600}
+details ol{padding-left:20px;margin-top:8px;display:grid;gap:4px}
+
+@media (max-width:720px){
+  .prod{grid-template-columns:minmax(0,1fr)}
+  .pic{grid-template-columns:110px minmax(0,1fr);align-items:start}
+  .ph-img{width:110px;height:130px}
+  .g4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .g3>:last-child{grid-column:1/-1}
+  .bar .logo small{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <div class="logo"><i>T</i><span>TokoKita <small>Panel admin</small></span></div>
+    <div class="right">
+      <span class="dirty" id="dirty">Belum disimpan</span>
+      <a class="btn ghost sm" href="./" target="_blank" rel="noopener">Lihat toko</a>
+      <button class="btn sm" id="saveBtn" disabled>SIMPAN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <p class="intro">Ubah tombol utama, info toko, serta nama, harga, kategori, foto, stok, dan link produk, lalu klik <b>SIMPAN</b>. Halaman toko ter-update dalam 1–2 menit. Link menerima semua alamat <b>http://</b> dan <b>https://</b>, termasuk link pendek.</p>
+
+  <div class="status" id="status"></div>
+
+  <section class="panel" id="connPanel">
+    <div class="ph"><h2>Koneksi GitHub</h2><p id="connState">Belum terhubung</p></div>
+    <div class="fields" style="margin-top:12px">
+      <label>Username GitHub<input id="owner" autocomplete="off" placeholder="username"></label>
+      <label>Nama repo<input id="repo" autocomplete="off" placeholder="landing-katalog"></label>
+      <label>Branch<input id="branch" autocomplete="off" value="main"></label>
+      <label>Token GitHub<input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="connectBtn">Hubungkan &amp; muat data</button>
+      <button class="btn ghost" id="forgetBtn">Hapus token dari browser ini</button>
+    </div>
+    <details>
+      <summary>Cara membuat token</summary>
+      <ol>
+        <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+        <li>Isi nama token, misalnya "Admin TokoKita", lalu pilih masa berlaku.</li>
+        <li>Pada <b>Repository access</b>, pilih <b>Only select repositories</b> lalu pilih repo toko.</li>
+        <li>Pada <b>Repository permissions → Contents</b>, pilih <b>Read and write</b>.</li>
+        <li>Klik <b>Generate token</b>, salin, lalu tempel di kolom Token.</li>
+      </ol>
+    </details>
+  </section>
+
+  <section class="panel">
+    <h2>Tombol utama</h2>
+    <div class="fields">
+      <label>Tulisan tombol<input data-store="ctaText" placeholder="Lihat katalog"></label>
+      <label class="full">Link tombol <em>(kosong = buka katalog)</em><input data-store="ctaLink" data-url placeholder="https://"><span class="hint"></span></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Info toko</h2>
+    <div class="fields">
+      <label>Nama toko<input data-store="name"></label>
+      <label>Nomor WhatsApp<input data-store="wa" id="sWa" inputmode="numeric" placeholder="6281234567890"><span class="hint">Tanpa + dan spasi. Awalan 0 diubah ke 62.</span></label>
+      <label class="full">Judul utama<input data-store="headline"></label>
+      <label class="full">Teks di bawah judul<textarea data-store="subtitle"></textarea></label>
+      <label class="full">Info jam operasional<input data-store="hours"></label>
+    </div>
+  </section>
+
+  <div class="ph" style="margin-top:8px">
+    <div><h2 style="font-size:19px">Produk</h2><p id="summary">—</p></div>
+    <button class="btn" id="addBtn">+ Tambah produk</button>
+  </div>
+  <div id="list" style="display:grid;gap:12px"></div>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const API = "https://api.github.com";
+  const DATA_PATH = "data/store.json";
+  const okUrl = v => !v || /^https?:\/\/[^\s]+\.[^\s]+/i.test(v.trim());
+
+  let data = { store: {}, products: [] };
+  let sha = null, dirty = false;
+  let pending = {};   // id -> { base64, dataUrl } foto baru
+  let previews = {};  // path -> dataUrl
+
+  // ---------- koneksi ----------
+  const conf = () => ({ owner: $("owner").value.trim(), repo: $("repo").value.trim(), branch: $("branch").value.trim() || "main", token: $("token").value.trim() });
+  function loadConf() {
+    let c = {};
+    try { c = JSON.parse(localStorage.getItem("tk-admin") || "{}"); } catch (e) {}
+    if (!c.owner && location.hostname.endsWith(".github.io")) {
+      c.owner = location.hostname.split(".")[0];
+      c.repo = location.pathname.split("/").filter(Boolean)[0] || c.owner + ".github.io";
+    }
+    $("owner").value = c.owner || ""; $("repo").value = c.repo || "landing-katalog";
+    $("branch").value = c.branch || "main"; $("token").value = c.token || "";
+  }
+  function saveConf() { try { localStorage.setItem("tk-admin", JSON.stringify(conf())); } catch (e) {} }
+
+  function status(msg, kind = "info") {
+    const el = $("status");
+    el.textContent = msg; el.className = "status on " + kind;
+    if (kind === "ok") setTimeout(() => el.classList.remove("on"), 8000);
+  }
+  function setDirty(v) { dirty = v; $("dirty").classList.toggle("on", v); $("saveBtn").disabled = !v || !sha; }
+
+  async function gh(path, opts = {}) {
+    const c = conf();
+    const r = await fetch(`${API}/repos/${encodeURIComponent(c.owner)}/${encodeURIComponent(c.repo)}/contents/${path}`, {
+      ...opts,
+      headers: { Authorization: `Bearer ${c.token}`, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" },
+    });
+    if (!r.ok) {
+      let m = ""; try { m = (await r.json()).message; } catch (e) {}
+      const why = { 401: "Token tidak valid atau kedaluwarsa.", 403: "Token tidak punya izin Contents: Read and write untuk repo ini.", 404: "Repo, branch, atau file tidak ditemukan. Periksa nama repo dan izin token.", 409: "Data di GitHub berubah sejak dimuat. Klik Hubungkan untuk memuat ulang.", 422: "GitHub menolak data yang dikirim." }[r.status];
+      throw new Error(why || `GitHub error ${r.status}: ${m}`);
+    }
+    return r.json();
+  }
+  const b64encode = bytes => { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  const b64decodeText = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0)));
+
+  let reloadArmed = false;
+  async function connect() {
+    const c = conf();
+    if (!c.owner || !c.repo || !c.token) return status("Isi username, nama repo, dan token terlebih dahulu.", "err");
+    if (dirty && !reloadArmed) { reloadArmed = true; setTimeout(() => (reloadArmed = false), 6000); return status("Ada perubahan yang belum disimpan. Klik Hubungkan sekali lagi untuk membuangnya.", "err"); }
+    reloadArmed = false; saveConf();
+    status("Memuat data dari GitHub…");
+    try {
+      const f = await gh(`${DATA_PATH}?ref=${encodeURIComponent(c.branch)}`);
+      data = normalize(JSON.parse(b64decodeText(f.content)));
+      sha = f.sha; pending = {};
+      render(); setDirty(false);
+      $("connState").textContent = `Terhubung ke ${c.owner}/${c.repo}`;
+      status(`Terhubung. ${data.products.length} produk dimuat.`, "ok");
+    } catch (e) { status(e.message, "err"); }
+  }
+
+  function normalize(d) {
+    d.store = d.store || {};
+    d.products = (d.products || []).map(p => ({
+      id: Number(p.id), name: p.name || "", cat: p.cat || "", price: Number(p.price) || 0, old: p.old ? Number(p.old) : null,
+      link: p.link || "", desc: p.desc || "", tag: p.tag || "", img: p.img || "",
+      stock: p.stock === "" || p.stock == null ? null : Number(p.stock), hidden: !!p.hidden,
+    }));
+    return d;
+  }
+
+  // ---------- simpan ----------
+  async function save() {
+    const bad = [data.store.ctaLink, ...data.products.map(p => p.link)].filter(v => !okUrl(v));
+    if (bad.length) return status(`Ada ${bad.length} link yang tidak valid (ditandai merah). Link harus diawali http:// atau https://.`, "err");
+    const c = conf();
+    $("saveBtn").disabled = true;
+    try {
+      const ids = Object.keys(pending);
+      for (let i = 0; i < ids.length; i++) {
+        const id = ids[i], ph = pending[id];
+        status(`Mengunggah foto ${i + 1} dari ${ids.length}…`);
+        const path = `img/produk-${id}-${Date.now()}.jpg`;
+        await gh(path, { method: "PUT", body: JSON.stringify({ message: `Foto produk #${id}`, content: ph.base64, branch: c.branch }) });
+        const p = data.products.find(x => x.id == id);
+        if (p) { p.img = path; previews[path] = ph.dataUrl; }
+        delete pending[id];
+      }
+      status("Menyimpan data toko…");
+      const json = JSON.stringify(data, null, 2) + "\n";
+      const r = await gh(DATA_PATH, { method: "PUT", body: JSON.stringify({ message: "Update katalog dari panel admin", content: b64encode(new TextEncoder().encode(json)), sha, branch: c.branch }) });
+      sha = r.content.sha;
+      setDirty(false); render();
+      status("Tersimpan. Halaman toko ter-update dalam sekitar 1–2 menit.", "ok");
+    } catch (e) {
+      status("Gagal menyimpan: " + e.message, "err");
+      setDirty(true);
+    }
+  }
+
+  // ---------- validasi link ----------
+  function checkUrl(input) {
+    const ok = okUrl(input.value);
+    input.classList.toggle("bad", !ok);
+    const h = input.parentElement.querySelector(".hint");
+    if (h) { h.textContent = ok ? "" : "Link harus diawali http:// atau https://"; h.classList.toggle("bad", !ok); }
+  }
+
+  // ---------- info toko & tombol ----------
+  function fillStore() {
+    document.querySelectorAll("[data-store]").forEach(el => { el.value = data.store[el.dataset.store] || ""; if (el.dataset.url !== undefined) checkUrl(el); });
+  }
+  document.querySelectorAll("[data-store]").forEach(el => el.addEventListener("input", () => {
+    let v = el.value;
+    if (el.dataset.store === "wa") v = v.replace(/\D/g, "").replace(/^0/, "62");
+    if (el.dataset.url !== undefined) { v = v.trim(); checkUrl(el); }
+    data.store[el.dataset.store] = v; setDirty(true);
+  }));
+  $("sWa").addEventListener("blur", e => (e.target.value = data.store.wa || ""));
+
+  // ---------- produk ----------
+  const imgSrc = p => pending[p.id] ? pending[p.id].dataUrl : (previews[p.img] || p.img);
+  const field = (p, f, label, attrs = "") =>
+    `<label>${label}<input data-id="${p.id}" data-f="${f}" value="${esc(p[f] ?? "")}" ${attrs}>${f === "link" ? `<span class="hint"></span>` : ""}</label>`;
+
+  function render() {
+    fillStore();
+    const n = data.products.length;
+    const out = data.products.filter(p => p.stock === 0).length, hid = data.products.filter(p => p.hidden).length;
+    $("summary").textContent = `${n} produk · ${out} habis · ${hid} disembunyikan`;
+    $("list").innerHTML = n ? data.products.map((p, i) => `
+      <article class="prod ${p.hidden ? "hid" : ""}">
+        <div class="pic">
+          <div class="ph-img">${(p.img || pending[p.id]) ? `<img src="${esc(imgSrc(p))}" alt="">` : "Belum ada foto"}</div>
+          <div style="display:grid;gap:6px">
+            <span class="lbl">Ganti foto</span>
+            <input type="file" accept="image/*" data-photo="${p.id}" aria-label="Ganti foto ${esc(p.name)}">
+            ${(p.img || pending[p.id]) ? `<button class="linkish" data-nophoto="${p.id}">Hapus foto</button>` : ""}
+          </div>
+        </div>
+        <div class="pf">
+          <div class="g4">
+            ${field(p, "name", "Nama produk")}
+            ${field(p, "cat", "Kategori", 'list="cats"')}
+            ${field(p, "price", "Harga (Rp)", 'type="number" min="0" inputmode="numeric"')}
+            ${field(p, "old", "Harga coret (Rp)", 'type="number" min="0" inputmode="numeric"')}
+          </div>
+          ${field(p, "link", "Link produk <em>(opsional)</em>", 'data-url placeholder="https://"')}
+          <div class="g3">
+            ${field(p, "stock", "Stok <em>(0 = habis)</em>", 'type="number" min="0" inputmode="numeric" placeholder="Tidak dicatat"')}
+            ${field(p, "tag", "Label", 'placeholder="Diskon, Baru"')}
+            <label>Deskripsi<input data-id="${p.id}" data-f="desc" value="${esc(p.desc)}"></label>
+          </div>
+          <div class="ctrl">
+            <button class="btn ghost sm sq" data-up="${i}" ${i === 0 ? "disabled" : ""} aria-label="Naikkan">↑</button>
+            <button class="btn ghost sm sq" data-down="${i}" ${i === n - 1 ? "disabled" : ""} aria-label="Turunkan">↓</button>
+            <button class="btn danger sm" data-del="${p.id}">Hapus</button>
+            <span class="sp"></span>
+            <label class="check"><input type="checkbox" data-id="${p.id}" data-f="hidden" ${p.hidden ? "checked" : ""}> Sembunyikan</label>
+            <span class="num">#${i + 1}</span>
+          </div>
+        </div>
+      </article>`).join("") + `<datalist id="cats">${[...new Set(data.products.map(p => p.cat).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join("")}</datalist>`
+      : `<p class="empty">Belum ada produk. Klik + Tambah produk.</p>`;
+    document.querySelectorAll("#list [data-url]").forEach(checkUrl);
+  }
+
+  const find = id => data.products.find(p => p.id == id);
+
+  $("list").addEventListener("input", e => {
+    const el = e.target, p = find(el.dataset.id);
+    if (!p || !el.dataset.f) return;
+    const f = el.dataset.f;
+    if (f === "hidden") { p.hidden = el.checked; el.closest(".prod").classList.toggle("hid", p.hidden); }
+    else if (f === "price") p.price = Math.max(0, Number(el.value) || 0);
+    else if (f === "old") p.old = el.value === "" ? null : Math.max(0, Number(el.value) || 0);
+    else if (f === "stock") p.stock = el.value === "" ? null : Math.max(0, parseInt(el.value, 10) || 0);
+    else if (f === "link") { p.link = el.value.trim(); checkUrl(el); }
+    else p[f] = el.value;
+    setDirty(true);
+  });
+  $("list").addEventListener("change", async e => {
+    const id = e.target.dataset.photo;
+    if (!id || !e.target.files[0]) return;
+    try { pending[id] = await resizeImage(e.target.files[0]); setDirty(true); render(); }
+    catch (err) { status(err.message, "err"); }
+  });
+  let delArmed = null;
+  $("list").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    const { up, down, del, nophoto } = b.dataset;
+    const swap = (i, j) => { [data.products[i], data.products[j]] = [data.products[j], data.products[i]]; setDirty(true); render(); };
+    if (up) swap(+up, +up - 1);
+    if (down) swap(+down, +down + 1);
+    if (nophoto) { const p = find(nophoto); p.img = ""; delete pending[nophoto]; setDirty(true); render(); }
+    if (del) {
+      if (delArmed !== del) { delArmed = del; b.textContent = "Yakin hapus?"; setTimeout(() => { if (delArmed === del) { delArmed = null; b.textContent = "Hapus"; } }, 4000); return; }
+      delArmed = null;
+      data.products = data.products.filter(p => p.id != del); delete pending[del];
+      setDirty(true); render();
+    }
+  });
+
+  $("addBtn").addEventListener("click", () => {
+    const id = Math.max(0, ...data.products.map(x => x.id)) + 1;
+    data.products.unshift({ id, name: "Produk baru", cat: "", price: 0, old: null, link: "", desc: "", tag: "", img: "", stock: null, hidden: false });
+    setDirty(true); render();
+    const first = document.querySelector('#list [data-f="name"]');
+    if (first) { first.focus(); first.select(); }
+  });
+
+  function resizeImage(file) {
+    return new Promise((res, rej) => {
+      const img = new Image();
+      img.onload = () => {
+        const k = Math.min(1, 1000 / Math.max(img.width, img.height));
+        const cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * k); cv.height = Math.round(img.height * k);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+        const dataUrl = cv.toDataURL("image/jpeg", 0.82);
+        URL.revokeObjectURL(img.src);
+        res({ dataUrl, base64: dataUrl.split(",")[1] });
+      };
+      img.onerror = () => rej(new Error("File bukan gambar yang bisa dibaca."));
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  // ---------- mulai ----------
+  $("connectBtn").addEventListener("click", connect);
+  $("saveBtn").addEventListener("click", save);
+  $("forgetBtn").addEventListener("click", () => { $("token").value = ""; saveConf(); status("Token dihapus dari browser ini.", "ok"); });
+  window.addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+
+  loadConf();
+  if (conf().token) connect();
+  else {
+    fetch(DATA_PATH + "?v=" + Date.now(), { cache: "no-store" }).then(r => r.json()).then(d => {
+      data = normalize(d); render();
+      status("Mode lihat saja. Isi Koneksi GitHub lalu klik Hubungkan agar bisa menyimpan.");
+    }).catch(() => { render(); status("Isi Koneksi GitHub lalu klik Hubungkan untuk memuat data toko."); });
+  }
+}
+</script>
+</body>
+</html>

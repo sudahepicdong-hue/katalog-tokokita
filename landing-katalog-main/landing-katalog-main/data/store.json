@@ -1,0 +1,25 @@
+{
+  "store": {
+    "name": "TokoKita",
+    "wa": "6281234567890",
+    "hours": "Admin kami siap membantu setiap hari, pukul 08.00–21.00 WIB.",
+    "headline": "Produk berkualitas, pesan dengan mudah.",
+    "subtitle": "Pilih produk dari katalog kami, masukkan ke keranjang, lalu kirim pesanan langsung lewat WhatsApp.",
+    "ctaText": "Lihat katalog",
+    "ctaLink": ""
+  },
+  "products": [
+    {"id":1,"name":"Kaos Basic Katun","cat":"Pakaian","price":89000,"old":120000,"link":"","desc":"Katun combed 30s, adem dan nyaman dipakai seharian.","tag":"Diskon","img":"","stock":24,"hidden":false},
+    {"id":2,"name":"Hoodie Oversize","cat":"Pakaian","price":249000,"old":null,"link":"","desc":"Fleece tebal dengan potongan oversize yang santai.","tag":"","img":"","stock":10,"hidden":false},
+    {"id":3,"name":"Celana Chino","cat":"Pakaian","price":199000,"old":null,"link":"","desc":"Bahan stretch, cocok untuk kerja maupun santai.","tag":"","img":"","stock":15,"hidden":false},
+    {"id":4,"name":"Sneakers Putih","cat":"Sepatu","price":359000,"old":420000,"link":"","desc":"Desain minimalis, sol empuk untuk aktivitas harian.","tag":"Diskon","img":"","stock":8,"hidden":false},
+    {"id":5,"name":"Sandal Slide","cat":"Sepatu","price":79000,"old":null,"link":"","desc":"Ringan, anti-slip, dan cepat kering.","tag":"","img":"","stock":0,"hidden":false},
+    {"id":6,"name":"Tas Ransel Kanvas","cat":"Aksesoris","price":229000,"old":null,"link":"","desc":"Muat laptop 14 inci dengan banyak kantong.","tag":"","img":"","stock":12,"hidden":false},
+    {"id":7,"name":"Topi Baseball","cat":"Aksesoris","price":69000,"old":null,"link":"","desc":"Strap belakang bisa diatur, bahan twill.","tag":"","img":"","stock":30,"hidden":false},
+    {"id":8,"name":"Kacamata Hitam","cat":"Aksesoris","price":149000,"old":null,"link":"","desc":"Lensa UV400 dengan frame ringan.","tag":"","img":"","stock":6,"hidden":false},
+    {"id":9,"name":"Tumbler Stainless","cat":"Rumah","price":119000,"old":null,"link":"","desc":"Menjaga minuman tetap dingin hingga 12 jam.","tag":"Baru","img":"","stock":20,"hidden":false},
+    {"id":10,"name":"Lilin Aromaterapi","cat":"Rumah","price":59000,"old":null,"link":"","desc":"Aroma lavender untuk suasana rileks.","tag":"","img":"","stock":18,"hidden":false},
+    {"id":11,"name":"Tanaman Hias Mini","cat":"Rumah","price":45000,"old":null,"link":"","desc":"Sukulen dalam pot keramik, mudah dirawat.","tag":"","img":"","stock":9,"hidden":false},
+    {"id":12,"name":"Jam Tangan Klasik","cat":"Aksesoris","price":299000,"old":350000,"link":"","desc":"Tali kulit dengan mesin quartz yang presisi.","tag":"Diskon","img":"","stock":4,"hidden":false}
+  ]
+}
