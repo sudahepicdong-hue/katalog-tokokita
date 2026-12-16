@@ -2,8 +2,8 @@
 
 Landing page katalog produk dengan panel admin. Tanpa framework dan tanpa build.
 
-- Halaman toko: https://tokokita-a0v.pages.dev/
-- Panel admin: https://tokokita-a0v.pages.dev/admin
+- Halaman toko: https://tokodewa.pages.dev/
+- Panel admin: https://tokodewa.pages.dev/admin
 
 ## Isi
 - `index.html`: halaman toko. Ada katalog, filter, pencarian, keranjang, dan pemesanan via WhatsApp.
@@ -17,7 +17,7 @@ Situs di-hosting di Cloudflare Pages. Halaman toko membaca `data/store.json` dan
 Perubahan pada `index.html` atau `admin.html` harus di-upload ulang ke Cloudflare:
 
 ```
-npx wrangler pages deploy <folder-berisi-index.html-admin.html-data> --project-name tokokita --branch main
+npx wrangler pages deploy <folder-berisi-index.html-admin.html-data> --project-name tokodewa --branch main
 ```
 
 ## Memakai panel admin
