@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TokoKita — Katalog Produk</title>
-<meta name="claude:search" content="Landing page toko online TokoKita yang modern dan elegan, berisi katalog produk dengan filter kategori, pencarian, dan keranjang belanja. Pengunjung memilih produk lalu memesan lewat WhatsApp. Tampilan hitam dengan aksen hijau, kartu produk gelap, dan ikon garis hijau.">
-<meta name="description" content="Katalog produk TokoKita: pilih produk dan pesan langsung lewat WhatsApp.">
+<title>TokoDewa — Katalog Produk</title>
+<meta name="claude:search" content="Landing page toko online TokoDewa yang modern dan elegan, berisi katalog produk dengan filter kategori, pencarian, dan keranjang belanja. Pengunjung memilih produk lalu memesan lewat WhatsApp. Tampilan hitam dengan aksen hijau, kartu produk gelap, dan ikon garis hijau.">
+<meta name="description" content="Katalog produk TokoDewa: pilih produk dan pesan langsung lewat WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <header>
   <div class="wrap nav">
-    <a href="#" class="logo"><i id="logoMark">T</i><span id="logoName">Toko<b>Kita</b></span></a>
+    <a href="#" class="logo"><i id="logoMark">T</i><span id="logoName">Toko<b>Dewa</b></span></a>
     <nav>
       <a href="#katalog">Katalog</a>
       <a href="#layanan">Layanan</a>
@@ -155,7 +155,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <div class="hero-band">
   <div class="wrap hero">
     <div>
-      <span class="kicker" id="kicker">Koleksi pilihan TokoKita</span>
+      <span class="kicker" id="kicker">Koleksi pilihan TokoDewa</span>
       <h1 id="headline">Produk berkualitas, pesan dengan mudah.</h1>
       <p id="subtitle">Pilih produk dari katalog kami, masukkan ke keranjang, lalu kirim pesanan langsung lewat WhatsApp.</p>
       <div class="actions">
@@ -207,7 +207,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="year"></span> <span id="footName">TokoKita</span></span>
+    <span>© <span id="year"></span> <span id="footName">TokoDewa</span></span>
     <span>Pemesanan dan konfirmasi melalui WhatsApp.</span>
   </div>
 </footer>
@@ -227,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   // Data toko dan produk diatur lewat admin.html (disimpan di data/store.json).
   // Daftar di bawah hanya cadangan bila file itu tidak bisa dibaca.
   const FALLBACK = {
-    store: { name: "TokoKita", wa: "6281234567890" },
+    store: { name: "TokoDewa", wa: "6281234567890" },
     products: [
       { id: 1, name: "Kaos Basic Katun", cat: "Pakaian", price: 89000, old: 120000, desc: "Katun combed 30s, adem dan nyaman dipakai seharian.", tag: "Diskon", stock: 24 },
       { id: 4, name: "Sneakers Putih", cat: "Sepatu", price: 359000, old: 420000, desc: "Desain minimalis, sol empuk untuk aktivitas harian.", tag: "Diskon", stock: 8 },
@@ -270,8 +270,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   const grid = $("grid"), chips = $("chips"), checkout = $("checkout");
 
   function renderStore() {
-    const name = store.name || "TokoKita";
-    if (name !== "TokoKita") { $("logoName").textContent = name; $("logoMark").textContent = name.charAt(0).toUpperCase(); }
+    const name = store.name || "TokoDewa";
+    if (name !== "TokoDewa") { $("logoName").textContent = name; $("logoMark").textContent = name.charAt(0).toUpperCase(); }
     $("kicker").textContent = "Koleksi pilihan " + name;
     $("footName").textContent = name;
     if (store.headline) $("headline").textContent = store.headline;

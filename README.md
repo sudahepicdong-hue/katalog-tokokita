@@ -1,4 +1,4 @@
-# TokoKita — Landing Page Katalog Produk
+# TokoDewa — Landing Page Katalog Produk
 
 Landing page katalog produk dengan panel admin. Tanpa framework dan tanpa build.
 
